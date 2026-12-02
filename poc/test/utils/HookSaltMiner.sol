@@ -7,7 +7,11 @@ import {Hooks} from "@uniswap/v4-core/src/libraries/Hooks.sol";
 library HookSaltMiner {
     error SaltNotFound();
 
-    function find(address deployer, uint160 flags, bytes32 initCodeHash) internal view returns (address hook, bytes32 salt) {
+    function find(address deployer, uint160 flags, bytes32 initCodeHash)
+        internal
+        view
+        returns (address hook, bytes32 salt)
+    {
         for (uint256 i = 0; i < 1_000_000; ++i) {
             salt = bytes32(i);
             hook = address(uint160(uint256(keccak256(abi.encodePacked(bytes1(0xff), deployer, salt, initCodeHash)))));

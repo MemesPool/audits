@@ -4,7 +4,7 @@ out = "out"
 libs = ["lib"]
 test = "test"
 cache_path = "cache"
-# Compiler settings match the reviewed deployment exactly (see README, "Deployed bytecode").
+# Compiler settings match the reviewed deployment exactly, so the deployed bytecode can be compared.
 solc_version = "0.8.26"
 evm_version = "cancun"
 optimizer = true

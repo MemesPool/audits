@@ -44,7 +44,8 @@ contract MP04_CreationTimeChecksTest is Base {
     /// hook (or with another hook) and never appear in the registry, including pools for blocked tokens.
     function test_MP04_poolsOutsideTheRegistryAreUnaffected() public {
         block_(address(meme));
-        PoolKey memory unhooked = PoolKey(Currency.wrap(address(0)), Currency.wrap(address(meme)), 3000, 60, IHooks(address(0)));
+        PoolKey memory unhooked =
+            PoolKey(Currency.wrap(address(0)), Currency.wrap(address(meme)), 3000, 60, IHooks(address(0)));
         manager.initialize(unhooked, SQRT_1_1);
         assertFalse(hook.isRegistered(unhooked.toId()));
         assertEq(hook.poolCount(), 0);

@@ -169,9 +169,8 @@ contract RegistryHandler is Test {
     }
 
     function directBeforeInitialize(uint256 a, uint256 b, uint24 fee) external {
-        PoolKey memory key = PoolKey(
-            Currency.wrap(_asset(a)), Currency.wrap(_asset(b)), fee, int24(fee / 50), IHooks(address(hook))
-        );
+        PoolKey memory key =
+            PoolKey(Currency.wrap(_asset(a)), Currency.wrap(_asset(b)), fee, int24(fee / 50), IHooks(address(hook)));
         try hook.beforeInitialize(msg.sender, key, uint160(1 << 96)) {
             directCallSuccesses++;
         } catch {}

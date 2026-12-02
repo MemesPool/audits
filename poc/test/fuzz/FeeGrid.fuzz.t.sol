@@ -11,8 +11,9 @@ import {Base} from "../utils/Base.sol";
 /// Fuzz tests for the fee grid and the fee to tick spacing rule.
 contract FeeGridFuzzTest is Base {
     function _validConfig(uint24 lo, uint24 hi, uint24 step) internal pure returns (bool) {
-        return lo >= 100 && hi <= 100_000 && lo <= hi && step != 0 && lo % 50 == 0 && step % 50 == 0
-            && (hi - lo) % step == 0;
+        return
+            lo >= 100 && hi <= 100_000 && lo <= hi && step != 0 && lo % 50 == 0 && step % 50 == 0
+                && (hi - lo) % step == 0;
     }
 
     /// setFeeConfig accepts exactly the valid configurations.

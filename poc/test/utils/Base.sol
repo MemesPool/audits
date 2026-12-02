@@ -74,7 +74,8 @@ abstract contract Base is Test {
         returns (FeeTierHook h)
     {
         bytes memory code = abi.encodePacked(
-            type(FeeTierHook).creationCode, abi.encode(IPoolManager(address(manager)), owner, verifier_, pairs, lo, hi, step)
+            type(FeeTierHook).creationCode,
+            abi.encode(IPoolManager(address(manager)), owner, verifier_, pairs, lo, hi, step)
         );
         (address predicted, bytes32 salt) = HookSaltMiner.find(address(this), HOOK_FLAGS, keccak256(code));
         h = new FeeTierHook{salt: salt}(IPoolManager(address(manager)), owner, verifier_, pairs, lo, hi, step);
@@ -142,9 +143,14 @@ abstract contract Base is Test {
         lpRouter.modifyLiquidity(key, ModifyLiquidityParams(lower, upper, -liquidity, bytes32(0)), "");
     }
 
-    function swapExactIn(address who, PoolKey memory key, bool zeroForOne, uint256 amountIn, uint160 limit, uint256 value)
-        internal
-    {
+    function swapExactIn(
+        address who,
+        PoolKey memory key,
+        bool zeroForOne,
+        uint256 amountIn,
+        uint160 limit,
+        uint256 value
+    ) internal {
         if (limit == 0) limit = zeroForOne ? TickMath.MIN_SQRT_PRICE + 1 : TickMath.MAX_SQRT_PRICE - 1;
         vm.prank(who);
         swapRouter.swap{value: value}(
