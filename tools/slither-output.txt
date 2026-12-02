@@ -1,0 +1,58 @@
+Impossible to generate IR for FeeTierHook.tickSpacingForFee (src/FeeTierHook.sol#303-305):
+ 'NoneType' object has no attribute 'parameters'
+
+Detector: arbitrary-send-erc20
+Rescuable.emergencyWithdrawERC721(address,uint256,address) (src/base/Rescuable.sol#41-45) uses arbitrary from in transferFrom: IERC721(collection).transferFrom(address(this),to,tokenId) (src/base/Rescuable.sol#43)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#arbitrary-from-in-transferfrom
+
+Detector: missing-zero-check
+FeeTierHook.constructor(IPoolManager,address,address,address[],uint24,uint24,uint24).verifier_ (src/FeeTierHook.sol#114) lacks a zero-check on :
+		- verifier = verifier_ (src/FeeTierHook.sol#124)
+FeeTierHook.setVerifier(address).verifier_ (src/FeeTierHook.sol#263) lacks a zero-check on :
+		- verifier = verifier_ (src/FeeTierHook.sol#264)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+
+Detector: reentrancy-events
+Reentrancy in Rescuable.emergencyWithdrawERC721(address,uint256,address) (src/base/Rescuable.sol#41-45):
+	External calls:
+	- IERC721(collection).transferFrom(address(this),to,tokenId) (src/base/Rescuable.sol#43)
+	Event emitted after the call(s):
+	- EmergencyWithdrawERC721(collection,tokenId,to) (src/base/Rescuable.sol#44)
+Reentrancy in Rescuable.emergencyWithdrawEth(address,uint256) (src/base/Rescuable.sol#28-33):
+	External calls:
+	- (ok,None) = to.call{value: amount}() (src/base/Rescuable.sol#30)
+	Event emitted after the call(s):
+	- EmergencyWithdrawEth(to,amount) (src/base/Rescuable.sol#32)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+
+Detector: return-bomb
+LaunchStageVerifier.inspect(address) (src/LaunchStageVerifier.sol#56-84) tries to limit the gas of an external call that controls implicit decoding
+	(ok,keyData) = hook.staticcall{gas: HOOK_CALL_GAS}(abi.encodeWithSelector(SEL_POOL_KEY,poolId)) (src/LaunchStageVerifier.sol#68)
+	(ok,cfg) = hook.staticcall{gas: HOOK_CALL_GAS}(abi.encodeWithSelector(SEL_POOL_CONFIG,poolId)) (src/LaunchStageVerifier.sol#75)
+LaunchStageVerifier._word(address,bytes,uint256) (src/LaunchStageVerifier.sol#86-90) tries to limit the gas of an external call that controls implicit decoding
+	(ok,ret) = target.staticcall{gas: gasCap}(data) (src/LaunchStageVerifier.sol#87)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#return-bomb
+
+Detector: assembly
+FeeTierHook.beforeInitialize(address,PoolKey,uint160) (src/FeeTierHook.sol#150-176) uses assembly
+	- INLINE ASM (src/FeeTierHook.sol#157-160)
+LaunchStageVerifier._at(bytes,uint256) (src/LaunchStageVerifier.sol#92-96) uses assembly
+	- INLINE ASM (src/LaunchStageVerifier.sol#93-95)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+
+Detector: low-level-calls
+Low level call in FeeTierHook._eligibility(address) (src/FeeTierHook.sol#435-445):
+	- (ok,ret) = v.staticcall{gas: VERIFIER_GAS}(abi.encodeCall(IEligibilityVerifier.isEligible,(token))) (src/FeeTierHook.sol#440-441)
+Low level call in LaunchStageVerifier.inspect(address) (src/LaunchStageVerifier.sol#56-84):
+	- (ok,keyData) = hook.staticcall{gas: HOOK_CALL_GAS}(abi.encodeWithSelector(SEL_POOL_KEY,poolId)) (src/LaunchStageVerifier.sol#68)
+	- (ok,cfg) = hook.staticcall{gas: HOOK_CALL_GAS}(abi.encodeWithSelector(SEL_POOL_CONFIG,poolId)) (src/LaunchStageVerifier.sol#75)
+Low level call in LaunchStageVerifier._word(address,bytes,uint256) (src/LaunchStageVerifier.sol#86-90):
+	- (ok,ret) = target.staticcall{gas: gasCap}(data) (src/LaunchStageVerifier.sol#87)
+Low level call in Rescuable.emergencyWithdrawEth(address,uint256) (src/base/Rescuable.sol#28-33):
+	- (ok,None) = to.call{value: amount}() (src/base/Rescuable.sol#30)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+
+Detector: missing-inheritance
+FeeTierHook (src/FeeTierHook.sol#19-473) should inherit from IEligibilityVerifier (src/interfaces/IEligibilityVerifier.sol#4-6)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-inheritance
+. analyzed (37 contracts with 102 detectors), 14 result(s) found
