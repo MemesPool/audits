@@ -43,7 +43,7 @@ add liquidity with slippage limits, as the Memes Pool interface does, are not ex
 
 | Item | Value |
 | --- | --- |
-| Repository | Memes Pool contracts |
+| Repository | [Memes Pool contracts](https://github.com/MemesPool/contracts) |
 | Commit reviewed | `6b00ad6ec96e2c554bd2982200a58c353a2897f2` |
 | Later commits | Up to `187078d6dfe2f6d37327b26ba3a48e312b114fd7`, documentation and deployment records only; `src/` unchanged |
 | Compiler | solc 0.8.26, EVM `cancun`, optimizer on (1000 runs), `via_ir` off, `bytecode_hash = none` |
