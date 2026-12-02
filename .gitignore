@@ -1,0 +1,15 @@
+# Foundry
+poc/out/
+poc/cache/
+poc/lib/
+poc/broadcast/
+
+# Tooling
+.venv/
+__pycache__/
+crytic-export/
+
+# Local
+.env
+*.local
+.DS_Store
